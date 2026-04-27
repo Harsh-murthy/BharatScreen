@@ -175,6 +175,7 @@ export default function Dashboard() {
           {session?.user?.image && <img src={session.user.image} alt="" className="w-7 h-7 rounded-full opacity-80" />}
           <span className="text-xs text-white/30">{session?.user?.name || "User"}</span>
           <button onClick={() => signOut()} className="ml-2 px-2 py-1 text-[10px] bg-red-900/40 text-red-400 rounded hover:bg-red-900/60 transition-colors">Logout</button>
+        </div>
       </header>
 
       {/* Ticker */}
