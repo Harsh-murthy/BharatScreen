@@ -10,16 +10,10 @@ export async function GET() {
     process.env.UPSTOX_ACCESS_TOKEN && process.env.UPSTOX_ACCESS_TOKEN !== "your_upstox_access_token";
 
   if (!hasToken) {
-    // Return sample portfolio for demo
+    const { getSimulatedPortfolio } = await import("@/lib/simulatedDB");
     return Response.json({
       source: "demo",
-      holdings: [
-        { sym: "RELIANCE", name: "Reliance Industries", qty: 10, avg: 2720, ltp: 2891.5, sector: "Energy" },
-        { sym: "HDFCBANK", name: "HDFC Bank", qty: 15, avg: 1540, ltp: 1612.3, sector: "Banking" },
-        { sym: "TCS", name: "Tata Consultancy Services", qty: 5, avg: 3810, ltp: 3742, sector: "IT" },
-        { sym: "SUNPHARMA", name: "Sun Pharmaceutical", qty: 20, avg: 1620, ltp: 1743.8, sector: "Pharma" },
-        { sym: "INFY", name: "Infosys", qty: 12, avg: 1550, ltp: 1478.6, sector: "IT" },
-      ],
+      holdings: getSimulatedPortfolio(),
     });
   }
 

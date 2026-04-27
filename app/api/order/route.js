@@ -39,6 +39,11 @@ export async function POST(req) {
     process.env.UPSTOX_ACCESS_TOKEN && process.env.UPSTOX_ACCESS_TOKEN !== "your_upstox_access_token";
 
   if (!hasToken) {
+    const { addSimulatedOrder } = await import("@/lib/simulatedDB");
+    const { mockQuote } = await import("@/lib/stocks");
+    const execPrice = parseFloat(price) || mockQuote(stock).ltp;
+    addSimulatedOrder(symbol, stock.name, parseInt(qty), execPrice, type, stock.sector);
+    
     const orderId = "SIM" + Date.now().toString().slice(-8);
     return Response.json({
       success: true,

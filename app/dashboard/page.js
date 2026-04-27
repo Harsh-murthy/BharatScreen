@@ -172,9 +172,9 @@ export default function Dashboard() {
             <span className="text-white/40">{polling ? `Live · ${dataSource}` : "Paused"}</span>
             {lastPoll && <span className="text-white/20">· {lastPoll}</span>}
           </div>
-          <img src={session.user?.image} alt="" className="w-7 h-7 rounded-full opacity-80" />
-          <button onClick={() => signOut({ callbackUrl: "/login" })} className="text-xs text-white/30 hover:text-white/60 transition-colors">Sign out</button>
-        </div>
+          {session?.user?.image && <img src={session.user.image} alt="" className="w-7 h-7 rounded-full opacity-80" />}
+          <span className="text-xs text-white/30">{session?.user?.name || "User"}</span>
+          <button onClick={() => signOut()} className="ml-2 px-2 py-1 text-[10px] bg-red-900/40 text-red-400 rounded hover:bg-red-900/60 transition-colors">Logout</button>
       </header>
 
       {/* Ticker */}
